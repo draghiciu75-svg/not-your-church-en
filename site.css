@@ -115,6 +115,73 @@
     .card p { color: var(--muted); margin: 0; }
     .num { font-family: "Fraunces", serif; font-size: 1rem; color: var(--accent); margin-bottom: 18px; display: block; }
 
+    /* Highlight 3-Feature Guide Box & Latest 3 Articles (clean editorial structure) */
+    .nyc-guide-box {
+      background: #f0f7f4;
+      border: 1px solid #c6e2d7;
+      border-radius: 14px;
+      padding: 36px;
+    }
+    .nyc-guide-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #ffffff;
+      font-size: .74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .nyc-guide-box h2 { margin-bottom: 10px; max-width: 720px; }
+    .nyc-guide-box > .lead { margin-bottom: 24px; max-width: 680px; }
+    .nyc-feature-grid { gap: 16px; margin-bottom: 26px; }
+    .nyc-feature-item { background: #ffffff; border: 1px solid #cbe4da; border-radius: 10px; padding: 24px; }
+    .nyc-guide-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .nyc-latest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .nyc-latest-head h2 { margin: 0; }
+    .nyc-latest-head a { color: var(--green); font-weight: 600; font-size: .95rem; text-decoration: none; }
+    .nyc-latest-head a:hover { text-decoration: underline; }
+    .nyc-post-list { display: flex; flex-direction: column; gap: 16px; }
+    .nyc-post-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 26px;
+      transition: border-color .2s ease;
+    }
+    .nyc-post-card:hover { border-color: var(--green); }
+    .nyc-post-meta { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+    .nyc-post-tag {
+      display: inline-block;
+      background: #f0f7f4;
+      color: var(--green);
+      font-weight: 700;
+      font-size: .76rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+    .nyc-post-card h3 { font-size: 1.24rem; line-height: 1.3; margin: 0 0 8px; }
+    .nyc-post-card h3 a { color: var(--ink); text-decoration: none; }
+    .nyc-post-card h3 a:hover { color: var(--green); }
+    .nyc-post-card p { color: var(--muted); font-size: .95rem; margin: 0 0 12px; }
+    .nyc-read-more { font-size: .9rem; font-weight: 600; color: var(--green); text-decoration: none; }
+    .nyc-read-more:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .nyc-guide-box { padding: 24px 20px; }
+      .nyc-post-card { padding: 18px 20px; }
+    }
+
     /* Offerings */
     .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .offer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; display: flex; flex-direction: column; }
