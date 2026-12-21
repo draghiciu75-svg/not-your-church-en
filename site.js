@@ -18,8 +18,8 @@ const ALL_LANGS = ["en"];
 
   const TRANSLATIONS = {
     en: {
-      pageTitle: "\"Not Your Church\" — Honest conversations about faith and doubt",
-      pageDesc: "A judgment-free space for people who outgrew rigid religion but not their questions. Small online circles and one-on-one conversations with Constantin Daniel Ziegler, M.A. Theology.",
+      pageTitle: "Not Your Church — Honest Conversations About Faith & Doubt",
+      pageDesc: "Judgment-free space for seekers, doubters and the spiritually unaffiliated. Free intro calls, small circles and one-on-one talks with a theologian (M.A. Theology, 20+ years).",
       navHow: "How it works",
       navAbout: "About",
       navDaily: "Daily",
@@ -199,9 +199,12 @@ const ALL_LANGS = ["en"];
     const t = getMergedEnDict();
 
     document.documentElement.lang = currentLang;
-    document.title = t.pageTitle;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", t.pageDesc);
+    const isSubpage = /\/(how|about|daily|faq|contact)(\/|$)/.test(location.pathname || "");
+    if (!isSubpage) {
+      document.title = t.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t.pageDesc);
+    }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       const isActive = btn.dataset.lang === currentLang;
@@ -482,6 +485,9 @@ const ALL_LANGS = ["en"];
       const bodyStr = joinParagraphs(post.body);
       art.className = "daily-card" + (i === 0 ? " featured-post" : "") + (thumb ? " has-thumb" : "");
       const badge = i === 0 ? t.dailyBadgeToday : t.dailyBadgeArchive;
+      const low = `${post.title} ${bodyStr}`.toLowerCase();
+      const chatTopic = /hurt|church|waiter|trauma/.test(low) ? "church_hurt" : /peace|anxiet|war|weapon|calm/.test(low) ? "anxiety" : /doubt|ego|atheist|fanatic/.test(low) ? "doubt" : "reflection";
+      const chatUrl = `https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=${chatTopic}&lang=en`;
       art.innerHTML = `
         ${thumb}
         <div class="daily-meta">
@@ -493,6 +499,7 @@ const ALL_LANGS = ["en"];
         <div class="daily-foot">
           <span>${escapeHtml(t.postAuthor)}</span>
           <div class="daily-share">
+            <a class="pill-btn" href="${chatUrl}" target="_blank" rel="noopener">Bible Chat ↗</a>
             <button type="button" class="pill-btn" data-share="Instagram">Instagram</button>
             <button type="button" class="pill-btn" data-share="TikTok">TikTok</button>
             <button type="button" class="pill-btn admin-only" data-edit="${i}">Edit</button>

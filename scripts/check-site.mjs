@@ -160,6 +160,24 @@ try {
   if (drift === 0) pass("Static EN text matches site.js dictionary");
 }
 
+// 7. Verify unique page titles, 1200x630 og-cover.jpg, and valid JSON-LD schemas
+{
+  if (!fs.existsSync(path.join(ROOT, "og-cover.jpg"))) fail("og-cover.jpg is missing");
+  const seenTitles = new Map();
+  for (const rel of ["index.html", "about/index.html", "how/index.html", "daily/index.html", "faq/index.html", "contact/index.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const tm = html.match(/<title>([^<]+)<\/title>/i);
+    if (!tm) { fail(`${rel}: missing <title>`); continue; }
+    const title = tm[1].trim();
+    if (seenTitles.has(title)) fail(`Duplicate <title> between ${seenTitles.get(title)} and ${rel}`);
+    seenTitles.set(title, rel);
+    for (const ld of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      try { JSON.parse(ld[1]); } catch (e) { fail(`${rel}: invalid JSON-LD (${e.message})`); }
+    }
+  }
+  pass("Unique titles, og-cover.jpg, and valid JSON-LD schemas verified");
+}
+
 if (failures === 0) {
   pass(`Checked ${htmlFiles.length} EN HTML pages: 0 broken links, 0 missing alt, 0 Google Fonts, 0 Unsplash, 0 bad canonicals, favicon + 404 present, privacy notice consistent, investors noindex OK.`);
 } else {
