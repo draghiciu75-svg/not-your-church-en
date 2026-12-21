@@ -99,10 +99,10 @@ for (const abs of htmlFiles) {
   if (/href="[^"]*investors\.html"/i.test(html)) fail(`${rel} links publicly to investors.html`);
 }
 
-const priv = fs.readFileSync(path.join(ROOT, "confidentialitate.html"), "utf8");
-if (/Google Fonts|Web3Forms/i.test(priv)) fail("confidentialitate.html mentions unused Google Fonts/Web3Forms");
+const priv = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8");
+if (/Google Fonts|Web3Forms/i.test(priv)) fail("privacy.html mentions unused Google Fonts/Web3Forms");
 for (const svc of ["Formspree", "Cal.com", "Substack"]) {
-  if (!priv.includes(svc)) fail(`confidentialitate.html does not list ${svc}`);
+  if (!priv.includes(svc)) fail(`privacy.html does not list ${svc}`);
 }
 
 // 4. Validate content/daily-posts.json (EN-only)
