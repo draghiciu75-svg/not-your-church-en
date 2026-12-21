@@ -146,6 +146,11 @@
         <label for="connectMessage" data-i18n-html="lblMessage">Anything you'd like me to know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <textarea id="connectMessage" name="message" rows="4"></textarea>
 
+        <label class="consent-row" for="connectConsent">
+          <input type="checkbox" id="connectConsent" name="gdpr_consent" required />
+          <span data-i18n-html="lblConsent">I explicitly consent to Constantin Daniel Ziegler processing my inquiry — including any personal religious or spiritual beliefs I choose to share — under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR via Formspree so he can reply. I can withdraw consent anytime at <a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a>.</span>
+        </label>
+
         <button type="submit" id="btnConnectSubmit" class="btn btn-primary" data-i18n="btnSubmit">Send message</button>
         <p class="form-status" id="connectStatus" role="status"></p>
         <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0;" data-i18n-html="formPrivacy">Your details are used only to reply to you. See the <a href="../privacy.html">privacy notice</a>.</p>

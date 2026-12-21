@@ -125,11 +125,13 @@ const ALL_LANGS = ["en"];
         curious: "Just curious"
       },
       lblMessage: "Anything you'd like me to know? <span style=\"font-weight:400;color:var(--muted)\">(optional)</span>",
+      lblConsent: "I explicitly consent to Constantin Daniel Ziegler processing my inquiry — including any personal religious or spiritual beliefs I choose to share — under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR via Formspree so he can reply. I can withdraw consent anytime at <a href=\"mailto:draghiciu75@gmail.com\">draghiciu75@gmail.com</a>.",
       btnSubmit: "Send message",
       btnSending: "Sending…",
       formInvalid: "Please enter your name and a valid email address.",
+      formConsentRequired: "Please tick the privacy consent box before sending your message.",
       formSuccess: "Thank you — your message is on its way. I'll reply within two working days.",
-      formError: "Something went wrong. Please try again, or message me on Instagram.",
+      formError: "Something went wrong. Please try again, or email draghiciu75@gmail.com.",
       formPrivacy: "Your details are used only to reply to you. See the <a href=\"privacy.html\">privacy notice</a>.",
       footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
       footFaq: "FAQ",
@@ -360,7 +362,10 @@ const ALL_LANGS = ["en"];
 
   let ghToken = "";
   let ghUnlocked = false;
-  try { ghToken = localStorage.getItem(STORAGE_KEY_GH_TOKEN) || ""; } catch (_) {}
+  try {
+    ghToken = sessionStorage.getItem(STORAGE_KEY_GH_TOKEN) || "";
+    localStorage.removeItem(STORAGE_KEY_GH_TOKEN);
+  } catch (_) {}
 
   async function verifyGitHubToken(token, silent = false) {
     const statusEl = document.getElementById("ghAuthStatus");
@@ -374,7 +379,7 @@ const ALL_LANGS = ["en"];
         if (repo?.permissions?.push || repo?.permissions?.admin) {
           ghToken = token;
           ghUnlocked = true;
-          try { localStorage.setItem(STORAGE_KEY_GH_TOKEN, token); } catch (_) {}
+          try { sessionStorage.setItem(STORAGE_KEY_GH_TOKEN, token); localStorage.removeItem(STORAGE_KEY_GH_TOKEN); } catch (_) {}
           updateGhAuthUI();
           if (!silent && statusEl) {
             statusEl.className = "form-status success";
@@ -651,7 +656,7 @@ const ALL_LANGS = ["en"];
   document.getElementById("btnGhLogout")?.addEventListener("click", () => {
     ghToken = "";
     ghUnlocked = false;
-    try { localStorage.removeItem(STORAGE_KEY_GH_TOKEN); } catch (_) {}
+    try { sessionStorage.removeItem(STORAGE_KEY_GH_TOKEN); localStorage.removeItem(STORAGE_KEY_GH_TOKEN); } catch (_) {}
     updateGhAuthUI();
     const st = document.getElementById("ghAuthStatus");
     if (st) { st.className = "form-status"; st.textContent = "Signed out of GitHub Admin."; }
@@ -972,6 +977,12 @@ const ALL_LANGS = ["en"];
       status.textContent = t.formInvalid;
       return;
     }
+    const consentBox = $("connectConsent");
+    if (consentBox && !consentBox.checked) {
+      status.classList.add("error");
+      status.textContent = t.formConsentRequired;
+      return;
+    }
     btn.disabled = true;
     btn.textContent = t.btnSending;
     status.textContent = "";
@@ -995,6 +1006,7 @@ const ALL_LANGS = ["en"];
           timezone,
           interest: interestLabel,
           message,
+          gdpr_art9_consent: "explicit_yes",
           page_url: location.href
         })
       });
