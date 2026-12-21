@@ -18,7 +18,7 @@ privacy.html, terms.html                           English privacy notice & term
 404.html, favicon.svg, robots.txt, sitemap.xml     Error page, icon & SEO files
 content/daily-posts.json                           Daily reflections (editable via Admin Studio or GitHub)
 content/site-text.json                             Optional page text overrides (editable via Admin Studio)
-CONTENT-GUIDE.md                                   Step-by-step editing guide (Romanian)
+CONTENT-GUIDE.md                                   Step-by-step editing guide (English)
 site.css, legal.css, visuals.css                   Shared stylesheets (self-hosted fonts)
 site.js, visuals.js                                App wiring, GitHub Admin Studio, booking & forms
 fonts/                                             Self-hosted Fraunces & Plus Jakarta Sans woff2

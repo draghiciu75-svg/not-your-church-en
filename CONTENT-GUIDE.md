@@ -1,36 +1,36 @@
-# Ghid de editare și adăugare conținut — Not Your Church (English Edition)
+# Content Editing Guide — Not Your Church (English Edition)
 
-Poți modifica sau adăuga conținut în **două moduri simple**, fără să atingi codul site-ului:
+Edit or add content in **two simple ways** without touching site code or running a build:
 
 ---
 
-## Metoda 1 (cea mai ușoară): Admin Studio — direct din browser
+## Method 1 (Easiest): Admin Studio in Your Browser
 
-Deschide direct panoul de editare:
+Open the live content studio:
 `https://draghiciu75-svg.github.io/not-your-church-en/daily/?admin=1`
-*(sau pagina principală: `https://draghiciu75-svg.github.io/not-your-church-en/?admin=1`)*
+*(or on the homepage: `https://draghiciu75-svg.github.io/not-your-church-en/?admin=1`)*
 
-### Ce poți face vizual din Admin Studio:
-- **Daily Reflections** — adaugi reflecții noi, apeși **Edit** pe oricare din cele 6 existente (inclusiv alegi fotografia din lista de 19 poze editoriale) sau apeși **Delete**.
-- **Edit Page Texts** — selectezi orice secțiune a site-ului (Hero, How it works, About, Daily, Beliefs, FAQ 1–6, Contact, Newsletter, Footer), modifici textul și salvezi direct pe site (sau revii la textul original cu **Reset to original**).
+### What you can manage visually:
+- **Daily Reflections** — add new reflections, click **Edit** on any existing post (including picking from the 19 local editorial photos), or **Delete**.
+- **Edit Page Texts** — choose any section (Hero, How it works, About, Daily, Beliefs, FAQ 1–6, Contact, Newsletter, Footer), update the copy, and save live (or click **Reset to original**).
 
-### Cum conectezi publicarea automată pe GitHub (60 de secunde):
-1. Intră pe https://github.com/settings/personal-access-tokens/new
-2. La **Repository access**, selectează **Only select repositories** → `not-your-church-en`.
-3. La **Permissions → Contents**, selectează **Read and write** și apasă **Generate token**.
-4. Copiază codul (`github_pat_...`), lipește-l în Admin Studio și apasă **Unlock Admin**.
-5. De acum, orice salvezi face commit direct pe GitHub (`content/daily-posts.json` sau `content/site-text.json`) și apare live în ~1 minut.
+### Connect 1-click GitHub publishing (60-second setup):
+1. Open https://github.com/settings/personal-access-tokens/new
+2. Under **Repository access**, select **Only select repositories** → `not-your-church-en`.
+3. Under **Permissions → Contents**, select **Read and write** and click **Generate token**.
+4. Copy the token (`github_pat_...`), paste it into Admin Studio, and click **Unlock Admin**.
+5. Every save commits directly to `content/daily-posts.json` or `content/site-text.json` and goes live via GitHub Pages in ~1 minute.
 
-*(Fără token poți testa modificările local și descărca `daily-posts.json` / `site-text.json` cu 1 clic.)*
+*(Without a token, edits save locally for instant preview and can be downloaded via **Download daily-posts.json** / **Download site-text.json**.)*
 
 ---
 
-## Metoda 2: Editare directă pe GitHub (fără token, fără build)
+## Method 2: Edit Directly on GitHub (No Token, No Build)
 
-- **Articole Daily:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/daily-posts.json
-- **Suprascrieri texte pagini:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/site-text.json
+- **Daily reflections:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/daily-posts.json
+- **Page text overrides:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/site-text.json
 
-Imagini disponibile pentru câmpul `"image"` din `daily-posts.json`:
+Available photo names for the optional `"image"` field in `daily-posts.json`:
 `bible`, `books`, `coffee`, `community`, `field`, `forest`, `friends`, `healing`, `journal`, `library`, `morning`, `mountain`, `ocean`, `podcast`, `rain`, `stars`, `study`, `sunrise`, `talk`.
 
-După **Commit changes**, GitHub Actions validează automat fișierele (`node scripts/check-site.mjs`) și publică pe GitHub Pages în ~1 minut.
+After clicking **Commit changes**, GitHub Actions runs `node scripts/check-site.mjs` and deploys automatically.
