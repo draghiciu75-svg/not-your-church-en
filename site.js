@@ -1027,3 +1027,56 @@ const ALL_LANGS = ["en"];
       btn.textContent = TRANSLATIONS[currentLang].btnSubmit;
     }
   });
+
+  // Mobile navigation drawer (visual/UI interaction only)
+  (() => {
+    const toggle = document.getElementById("navToggle");
+    const drawer = document.getElementById("mobileNavDrawer");
+    const backdrop = document.getElementById("mobileNavBackdrop");
+    const closeBtn = document.getElementById("mobileNavClose");
+    if (!toggle || !drawer) return;
+
+    const setOpen = (open) => {
+      if (open) {
+        drawer.hidden = false;
+        if (backdrop) backdrop.hidden = false;
+        void drawer.offsetWidth;
+        drawer.classList.add("open");
+        if (backdrop) backdrop.classList.add("open");
+      } else {
+        drawer.classList.remove("open");
+        if (backdrop) backdrop.classList.remove("open");
+      }
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) {
+        closeBtn?.focus();
+      } else {
+        setTimeout(() => {
+          if (!drawer.classList.contains("open")) {
+            drawer.hidden = true;
+            if (backdrop) backdrop.hidden = true;
+          }
+        }, 240);
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpen);
+    });
+    closeBtn?.addEventListener("click", () => {
+      setOpen(false);
+      toggle.focus();
+    });
+    backdrop?.addEventListener("click", () => setOpen(false));
+    drawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setOpen(false));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();

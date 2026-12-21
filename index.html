@@ -7,7 +7,7 @@
   <meta name="description" content="Judgment-free space for seekers, doubters and the spiritually unaffiliated. Free intro calls, small circles and one-on-one talks with a theologian (M.A. Theology, 20+ years)." />
   <meta name="google-site-verification" content="IgpLh7AXJ2Tj2k0cXWbD2XZCpHsLtRWw87APbiKiSDI" />
   <meta name="google-site-verification" content="1Xzm_ckD1sO45G5Q6tFABmxxk3y0I-XIYj5zsH3LU0E" />
-  <meta name="theme-color" content="#16302a" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-church-en/" />
   <link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-church-en/" />
@@ -76,23 +76,42 @@
 }
   </script>
 
-  <link rel="stylesheet" href="./site.css?v=20261221-editorial" />
-  <link rel="stylesheet" href="./visuals.css?v=20261221-motion2" />
+  <link rel="stylesheet" href="./site.css?v=20261221-tbc" />
+  <link rel="stylesheet" href="./visuals.css?v=20261221-tbc" />
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
     <a href="index.html" class="logo">"Not Your Church"<span>.</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="how/index.html" data-i18n="navHow">How it works</a>
-      <a href="about/index.html" data-i18n="navAbout">About</a>
-      <a href="daily/index.html" data-i18n="navDaily">Daily</a>
-      <a href="faq/index.html" data-i18n="navFaq">FAQ</a>
-      <a href="contact/index.html" class="btn btn-primary" data-i18n="navContact">Get in touch</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Main">
+        <a href="how/index.html" data-i18n="navHow">How it works</a>
+        <a href="about/index.html" data-i18n="navAbout">About</a>
+        <a href="daily/index.html" data-i18n="navDaily">Daily</a>
+        <a href="faq/index.html" data-i18n="navFaq">FAQ</a>
+        <a href="contact/index.html" class="btn btn-primary" data-i18n="navContact">Get in touch</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+<div class="mobile-drawer-backdrop" id="mobileNavBackdrop" hidden></div>
+<aside class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile menu" hidden>
+  <div class="mobile-drawer-head">
+    <a href="index.html" class="logo">"Not Your Church"<span>.</span></a>
+    <button type="button" class="mobile-drawer-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mobile-drawer-links" aria-label="Mobile">
+    <a href="how/index.html" data-i18n="navHow">How it works</a>
+    <a href="about/index.html" data-i18n="navAbout">About</a>
+    <a href="daily/index.html" data-i18n="navDaily">Daily</a>
+    <a href="faq/index.html" data-i18n="navFaq">FAQ</a>
+    <a href="contact/index.html" class="btn btn-amber" data-i18n="navContact">Get in touch</a>
+  </nav>
+</aside>
 
 <main id="top">
 
@@ -196,7 +215,7 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
-      <img src="pastor.jpg" alt="Portrait of Constantin Daniel Ziegler" / loading="lazy" decoding="async">
+      <img src="pastor.jpg" alt="Portrait of Constantin Daniel Ziegler" loading="lazy" decoding="async" />
       <div>
         <div class="eyebrow" data-i18n="aboutEyebrow">About the founder</div>
         <h2>Constantin Daniel Ziegler</h2>
@@ -487,7 +506,7 @@
   </div>
 </footer>
 
-<script src="./site.js?v=20261221-launch" defer></script>
+<script src="./site.js?v=20261221-tbc" defer></script>
   <script src="./visuals.js?v=20261221-motion" defer></script>
 </body>
 </html>
