@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       # investors.html stays in the repo but is not published. Delete this step to publish it again.
       - run: rm investors.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
