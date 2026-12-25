@@ -18,7 +18,7 @@ const ALL_LANGS = ["en"];
 
   const TRANSLATIONS = {
     en: {
-      pageTitle: "What Remains Sacred — Honest Conversations About Faith & Doubt",
+      pageTitle: "Not Your Church — Honest Conversations About Faith & Doubt",
       pageDesc: "Judgment-free space for seekers, doubters and the spiritually unaffiliated. Free intro calls, small circles and one-on-one talks with a theologian (M.A. Theology, 20+ years).",
       navHow: "How it works",
       navAbout: "About",
@@ -27,9 +27,9 @@ const ALL_LANGS = ["en"];
       navContact: "Get in touch",
       heroEyebrow: "For seekers, doubters and the spiritually unaffiliated",
       heroTitle: "You outgrew the institution. <em>Not the questions.</em>",
-      heroLead: "\"What Remains Sacred\" is a calm, judgment-free space to talk honestly about faith, doubt and meaning — in small online circles or one-on-one, with a theologian who has spent two decades listening to people.",
+      heroLead: "\"Not Your Church\" is a calm, judgment-free space to talk honestly about faith, doubt and meaning — in small online circles or one-on-one, with a theologian who has spent two decades listening to people.",
       heroCtaPrimary: "Book a free intro call",
-      heroCtaSecondary: "Try Let’s Talk About the Soul ↗",
+      heroCtaSecondary: "Try Not Your Bible Chat ↗",
       trust1: "<b>20+ years</b>pastoral conversations",
       trust2: "<b>M.A. Theology</b>Friedensau, Germany",
       trust3: "<b>English</b>US &amp; European time zones",
@@ -60,7 +60,7 @@ const ALL_LANGS = ["en"];
       aboutCred1: "M.A. Theology, Friedensau",
       aboutCred2: "20+ years pastoral work",
       aboutP1: "In our increasingly secularized society, I have met and continue to meet people who haven't lost their need for meaning — only their patience with institutions that offer neither satisfactory answers nor solutions.",
-      aboutP2: "\"What Remains Sacred\" is my answer to that: a place that takes people seriously with a smile on its face. You don't need to agree with me, believe what I believe, or stay any longer than is useful to you.",
+      aboutP2: "\"Not Your Church\" is my answer to that: a place that takes people seriously with a smile on its face. You don't need to agree with me, believe what I believe, or stay any longer than is useful to you.",
       aboutQuote: "“If an institution can't survive a good joke about itself, it probably takes itself far too seriously. Here we laugh at rigidity — while taking people seriously.”",
       dailyEyebrow: "Daily Devotional",
       dailyTitle: "Daily reflections",
@@ -136,7 +136,7 @@ const ALL_LANGS = ["en"];
       footTagline: "Honest conversations about faith and doubt.<br />Founded by Constantin Daniel Ziegler.",
       footFaq: "FAQ",
       footPrivacy: "Privacy",
-      footDisclaimer: "\"What Remains Sacred\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
+      footDisclaimer: "\"Not Your Church\" offers spiritual and pastoral conversation. It is not a licensed counseling, psychotherapy or medical service and does not diagnose or treat any condition. If you are in crisis, call or text 988 (US) or 112 (EU). © {year} Constantin Daniel Ziegler."
     },
   };
 
@@ -283,7 +283,7 @@ const ALL_LANGS = ["en"];
       const data = await res.json();
       sharedFilePosts = Array.isArray(data.posts) ? data.posts : [];
     } catch (err) {
-      console.warn("[What Remains Sacred] Could not load content/daily-posts.json", err);
+      console.warn("[Not Your Church] Could not load content/daily-posts.json", err);
       sharedFilePosts = [];
     }
     renderDailyPosts();
@@ -555,9 +555,9 @@ const ALL_LANGS = ["en"];
                 (doc) => {
                   const arr = Array.isArray(doc?.posts) ? doc.posts.map(normalizePostEntry) : getMergedPostsArray();
                   arr.splice(idx, 1);
-                  return { _readme: doc?._readme || "Daily reflections for What Remains Sacred (English edition).", posts: arr };
+                  return { _readme: doc?._readme || "Daily reflections for Not Your Church (English edition).", posts: arr };
                 },
-                { _readme: "Daily reflections for What Remains Sacred (English edition).", posts: getMergedPostsArray() }
+                { _readme: "Daily reflections for Not Your Church (English edition).", posts: getMergedPostsArray() }
               );
               sharedFilePosts = nextDoc.posts || [];
               saveJsonList(STORAGE_KEY_POSTS, []);
@@ -716,9 +716,9 @@ const ALL_LANGS = ["en"];
             const arr = Array.isArray(doc?.posts) ? doc.posts.map(normalizePostEntry) : getMergedPostsArray();
             if (isEdit && editIdx >= 0 && editIdx < arr.length) arr[editIdx] = entry;
             else arr.unshift(entry);
-            return { _readme: doc?._readme || "Daily reflections for What Remains Sacred (English edition).", posts: arr };
+            return { _readme: doc?._readme || "Daily reflections for Not Your Church (English edition).", posts: arr };
           },
-          { _readme: "Daily reflections for What Remains Sacred (English edition).", posts: getMergedPostsArray() }
+          { _readme: "Daily reflections for Not Your Church (English edition).", posts: getMergedPostsArray() }
         );
         sharedFilePosts = nextDoc.posts || [];
         saveJsonList(STORAGE_KEY_POSTS, []);
@@ -742,7 +742,7 @@ const ALL_LANGS = ["en"];
 
   document.getElementById("btnDownloadPostsJson")?.addEventListener("click", () => {
     downloadJsonFile("daily-posts.json", {
-      _readme: "Daily reflections for What Remains Sacred (English edition). First item = Today's Note, rest = Archive.",
+      _readme: "Daily reflections for Not Your Church (English edition). First item = Today's Note, rest = Archive.",
       posts: getMergedPostsArray()
     });
   });
@@ -926,7 +926,7 @@ const ALL_LANGS = ["en"];
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: `"What Remains Sacred" — Newsletter signup (${currentLang.toUpperCase()})`,
+            _subject: `"Not Your Church" — Newsletter signup (${currentLang.toUpperCase()})`,
             email,
             language: currentLang.toUpperCase(),
             source: "Newsletter box",
@@ -939,7 +939,7 @@ const ALL_LANGS = ["en"];
         status.classList.add("success");
         status.textContent = t.nlSuccess;
       } catch (err) {
-        console.error("[What Remains Sacred newsletter]", err);
+        console.error("[Not Your Church newsletter]", err);
         status.classList.add("error");
         status.textContent = t.nlError;
       } finally {
@@ -991,7 +991,7 @@ const ALL_LANGS = ["en"];
       const interestLabel = TRANSLATIONS.en.interests[interestKey] || interestKey;
       const timezone = $("connectZone").value;
       const message = $("connectMessage").value.trim();
-      const subject = `"What Remains Sacred" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
+      const subject = `"Not Your Church" — New inquiry (${timezone} · ${currentLang.toUpperCase()})`;
 
       if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -1019,7 +1019,7 @@ const ALL_LANGS = ["en"];
       status.classList.add("success");
       status.textContent = t.formSuccess;
     } catch (err) {
-      console.error("[What Remains Sacred contact form]", err);
+      console.error("[Not Your Church contact form]", err);
       status.classList.add("error");
       status.textContent = t.formError;
     } finally {
