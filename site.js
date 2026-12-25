@@ -178,7 +178,7 @@ const ALL_LANGS = ["en"];
   let siteTextOverrides = {};
   const STORAGE_KEY_TEXTS = "nyc_en_site_text_preview_v1";
   const STORAGE_KEY_GH_TOKEN = "nyc_en_gh_token_v1";
-  const GH_REPO = "draghiciu75-svg/not-your-church-en";
+  const GH_REPO = "not-your-church-org/not-your-church-en";
   const GH_POSTS_PATH = "content/daily-posts.json";
   const GH_TEXTS_PATH = "content/site-text.json";
 
@@ -409,7 +409,7 @@ const ALL_LANGS = ["en"];
     const logoutBtn = document.getElementById("btnGhLogout");
     if (stateEl) {
       stateEl.textContent = ghUnlocked
-        ? "☁️ Connected to GitHub (draghiciu75-svg/not-your-church-en) — edits commit live (~1 min to deploy)."
+        ? "☁️ Connected to GitHub (not-your-church-org/not-your-church-en) — edits commit live (~1 min to deploy)."
         : "Paste your GitHub Token (Contents: Read & Write for not-your-church-en) to publish live, or edit locally and download the JSON file.";
     }
     if (loginRow) loginRow.style.display = ghUnlocked ? "none" : "flex";

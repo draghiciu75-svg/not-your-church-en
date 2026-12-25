@@ -27,8 +27,8 @@ Open the live content studio:
 
 ## Method 2: Edit Directly on GitHub (No Token, No Build)
 
-- **Daily reflections:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/daily-posts.json
-- **Page text overrides:** https://github.com/draghiciu75-svg/not-your-church-en/edit/main/content/site-text.json
+- **Daily reflections:** https://github.com/not-your-church-org/not-your-church-en/edit/main/content/daily-posts.json
+- **Page text overrides:** https://github.com/not-your-church-org/not-your-church-en/edit/main/content/site-text.json
 
 Available photo names for the optional `"image"` field in `daily-posts.json`:
 `bible`, `books`, `coffee`, `community`, `field`, `forest`, `friends`, `healing`, `journal`, `library`, `morning`, `mountain`, `ocean`, `podcast`, `rain`, `stars`, `study`, `sunrise`, `talk`.
