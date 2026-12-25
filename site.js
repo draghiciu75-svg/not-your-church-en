@@ -8,8 +8,8 @@ const ALL_LANGS = ["en"];
   // Empty URLs fall back cleanly to the working contact form (zero dead links).
   const SITE_CONFIG = {
     formspreeEndpoint: "https://formspree.io/f/mrpkerqd",   // Active Formspree endpoint (submissions saved in dashboard + email)
-    bookingIntroUrl: "https://cal.com/constantin-draghiciu-wd5dew/15min",     // Cal.com link for Free Intro Call (15 min)
-    bookingOneOnOneUrl: "https://cal.com/constantin-draghiciu-wd5dew/30min",  // Cal.com link for One-on-One Session (30 min)
+    bookingIntroUrl: "https://cal.com/notyourchurch",     // Cal.com link for Free Intro Call (15 min)
+    bookingOneOnOneUrl: "https://cal.com/notyourchurch",  // Cal.com link for One-on-One Session
     newsletterActionUrl: "", // Optional MailerLite / Formspree endpoint for newsletter signups
     substackUrl: "https://dandraghiciu.substack.com"          // Substack publication URL
   };
