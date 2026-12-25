@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Automated CI verification for Not Your Church (English Edition):
+// Automated CI verification for What Remains Sacred (English Edition):
 // - Syntax-checks JS files
 // - Verifies zero external Google Fonts / Unsplash requests
 // - Verifies every <img> has an alt attribute

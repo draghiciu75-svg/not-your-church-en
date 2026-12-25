@@ -1,6 +1,6 @@
-# "Not Your Church" — English Edition
+# "What Remains Sacred" — English Edition
 
-English-only static website for **"Not Your Church"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the English companion AI app [Not Your Bible Chat (EN)](https://draghiciu75-svg.github.io/not-your-bible-chat-en/).
+English-only static website for **"What Remains Sacred"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the English companion AI app [Let’s Talk About the Soul (EN)](https://draghiciu75-svg.github.io/not-your-bible-chat-en/).
 
 - **Live Website:** https://draghiciu75-svg.github.io/not-your-church-en/
 - **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/not-your-church-en/daily/?admin=1

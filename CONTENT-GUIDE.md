@@ -1,4 +1,4 @@
-# Content Editing Guide — Not Your Church (English Edition)
+# Content Editing Guide — What Remains Sacred (English Edition)
 
 Edit or add content in **two simple ways** without touching site code or running a build:
 
