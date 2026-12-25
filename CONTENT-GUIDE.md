@@ -7,8 +7,8 @@ Edit or add content in **two simple ways** without touching site code or running
 ## Method 1 (Easiest): Admin Studio in Your Browser
 
 Open the live content studio:
-`https://draghiciu75-svg.github.io/not-your-church-en/daily/?admin=1`
-*(or on the homepage: `https://draghiciu75-svg.github.io/not-your-church-en/?admin=1`)*
+`https://not-your-church-org.github.io/not-your-church-en/daily/?admin=1`
+*(or on the homepage: `https://not-your-church-org.github.io/not-your-church-en/?admin=1`)*
 
 ### What you can manage visually:
 - **Daily Reflections** — add new reflections, click **Edit** on any existing post (including picking from the 19 local editorial photos), or **Delete**.

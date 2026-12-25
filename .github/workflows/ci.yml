@@ -37,8 +37,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
-          # The old site now only forwards visitors to the main one.
-          path: "redirect"
+          path: "."
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

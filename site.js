@@ -492,7 +492,7 @@ const ALL_LANGS = ["en"];
       const badge = i === 0 ? t.dailyBadgeToday : t.dailyBadgeArchive;
       const low = `${post.title} ${bodyStr}`.toLowerCase();
       const chatTopic = /hurt|church|waiter|trauma/.test(low) ? "church_hurt" : /peace|anxiet|war|weapon|calm/.test(low) ? "anxiety" : /doubt|ego|atheist|fanatic/.test(low) ? "doubt" : "reflection";
-      const chatUrl = `https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=${chatTopic}&lang=en`;
+      const chatUrl = `https://not-your-church-org.github.io/not-your-bible-chat/?topic=${chatTopic}&lang=en`;
       art.innerHTML = `
         ${thumb}
         <div class="daily-meta">
@@ -514,7 +514,7 @@ const ALL_LANGS = ["en"];
       `;
       art.querySelectorAll("[data-share]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const payload = `${post.title}\n\n${bodyStr}\n\nhttps://draghiciu75-svg.github.io/not-your-church-en/\n${t.shareHashtags}`;
+          const payload = `${post.title}\n\n${bodyStr}\n\nhttps://not-your-church-org.github.io/not-your-church-en/\n${t.shareHashtags}`;
           copyToClipboardSafe(payload);
           const orig = btn.dataset.share;
           btn.textContent = "✓";

@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const BASE = "https://draghiciu75-svg.github.io/not-your-church-en";
+const BASE = "https://not-your-church-org.github.io/not-your-church-en";
 
 let failures = 0;
 const fail = (msg) => {
@@ -37,7 +37,7 @@ pass("JS syntax checks passed");
 // 2. Gather all HTML files
 function walkHtml(dir, acc = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name === ".git" || ent.name === "node_modules" || ent.name === ".github" || ent.name === "redirect") continue;
+    if (ent.name === ".git" || ent.name === "node_modules" || ent.name === ".github") continue;
     const p = path.join(dir, ent.name);
     if (ent.isDirectory()) walkHtml(p, acc);
     else if (ent.name.endsWith(".html")) acc.push(p);

@@ -1,11 +1,9 @@
-> **This site has moved.** Visitors are forwarded to [What Remains Sacred](https://draghiciu75-svg.github.io/not-your-church/). Only the pages in `redirect/` are published; to bring the old site back, set `path: "."` in `.github/workflows/ci.yml`.
-
 # "What Remains Sacred" — English Edition
 
-English-only static website for **"What Remains Sacred"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the English companion AI app [Let’s Talk About the Soul (EN)](https://draghiciu75-svg.github.io/not-your-bible-chat-en/).
+English-only static website for **"What Remains Sacred"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the English companion AI app [Let’s Talk About the Soul (EN)](https://not-your-church-org.github.io/not-your-bible-chat/).
 
-- **Live Website:** https://draghiciu75-svg.github.io/not-your-church-en/
-- **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/not-your-church-en/daily/?admin=1
+- **Live Website:** https://not-your-church-org.github.io/not-your-church-en/
+- **Admin Studio (Live GitHub CMS):** https://not-your-church-org.github.io/not-your-church-en/daily/?admin=1
 
 ## Highlights
 - **Pure English SEO (`8` public URLs):** clean English pages (`/`, `/how/`, `/about/`, `/daily/`, `/faq/`, `/contact/`, `/privacy.html`, `/terms.html`) with self-referencing `<link rel="canonical">`, `og:url`, and `sitemap.xml`.
