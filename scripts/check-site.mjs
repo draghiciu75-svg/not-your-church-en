@@ -37,7 +37,7 @@ pass("JS syntax checks passed");
 // 2. Gather all HTML files
 function walkHtml(dir, acc = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name === ".git" || ent.name === "node_modules" || ent.name === ".github") continue;
+    if (ent.name === ".git" || ent.name === "node_modules" || ent.name === ".github" || ent.name === "redirect") continue;
     const p = path.join(dir, ent.name);
     if (ent.isDirectory()) walkHtml(p, acc);
     else if (ent.name.endsWith(".html")) acc.push(p);

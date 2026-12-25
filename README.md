@@ -1,3 +1,5 @@
+> **This site has moved.** Visitors are forwarded to [What Remains Sacred](https://draghiciu75-svg.github.io/not-your-church/). Only the pages in `redirect/` are published; to bring the old site back, set `path: "."` in `.github/workflows/ci.yml`.
+
 # "What Remains Sacred" — English Edition
 
 English-only static website for **"What Remains Sacred"**, founded by Constantin Daniel Ziegler (M.A. Theology) — offering Free Intro Calls (via Cal.com), Small Circles, One-on-One conversations, Daily Reflections, and seamless integration with the English companion AI app [Let’s Talk About the Soul (EN)](https://draghiciu75-svg.github.io/not-your-bible-chat-en/).
